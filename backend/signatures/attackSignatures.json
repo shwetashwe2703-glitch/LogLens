@@ -1,0 +1,36 @@
+[
+    {
+        "type": "sql_injection",
+        "severity": "high",
+        "patterns": [
+            "(?:'|%27)\\s*(?:OR|or)\\s+\\d+\\s*=\\s*\\d+",
+            "UNION\\s+SELECT",
+            "SELECT\\s+.*\\s+FROM",
+            "INSERT\\s+INTO",
+            "DROP\\s+TABLE",
+            "(?:--|%2D%2D)"
+        ]
+    },
+    {
+        "type": "xss",
+        "severity": "high",
+        "patterns": [
+            "<script[^>]*>",
+            "</script>",
+            "javascript:",
+            "onerror\\s*=",
+            "onload\\s*="
+        ]
+    },
+    {
+        "type": "directory_traversal",
+        "severity": "high",
+        "patterns": [
+            "\\.\\./",
+            "%2e%2e%2f",
+            "%252e%252e%252f",
+            "/etc/passwd",
+            "etc/passwd"
+        ]
+    }
+]
