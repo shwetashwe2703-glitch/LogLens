@@ -305,74 +305,34 @@ function App() {
    */
 
   const handleDemo = async () => {
-
     try {
-
       setLoading(true);
-
       setError("");
-
       setReport(null);
+      setJobId("DEMO");
+      setJobStatus("Analyzing demo log...");
 
-      setJobId("");
-
-      setJobStatus(
-        "Loading demo log..."
+      const response = await fetch(
+        `${API_URL}/api/jobs/demo`
       );
 
+      const data = await response.json();
 
-      const response =
-        await fetch("/demo.log");
-
-
-      if (!response.ok) {
-
+      if (!response.ok || !data.success) {
         throw new Error(
-          "Demo log could not be loaded."
+          data.message || "Could not load demo analysis."
         );
-
       }
 
-
-      const blob =
-        await response.blob();
-
-
-      const demoFile =
-        new File(
-          [blob],
-          "demo.log",
-          {
-            type: "text/plain"
-          }
-        );
-
-
-      setFile(demoFile);
-
-
-      /*
-       * Send demo file
-       * through async job system.
-       */
-
-      await startAnalysisJob(
-        demoFile
-      );
-
-    }
-
-
-    catch (err) {
-
-      setError(err.message);
-
+      setReport(data.report);
+      setJobStatus("completed");
       setLoading(false);
 
+    } catch (err) {
+      setError(err.message);
+      setLoading(false);
       setJobStatus("");
-
     }
-
   };
 
 

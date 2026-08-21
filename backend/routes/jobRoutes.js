@@ -5,17 +5,11 @@ const upload = require("../middleware/uploadMiddleware");
 const {
     createAnalysisJob,
     getJobStatus,
-    getJobReport
+    getJobReport,
+    getDemoReport
 } = require("../controllers/jobController");
 
 const router = express.Router();
-
-
-/*
- * Create a new asynchronous analysis job
- *
- * POST /api/jobs/upload
- */
 
 router.post(
     "/upload",
@@ -23,29 +17,25 @@ router.post(
     createAnalysisJob
 );
 
-
 /*
- * Check job status
+ * Load demo analysis
  *
- * GET /api/jobs/:jobId
+ * GET /api/jobs/demo
  */
+
+router.get(
+    "/demo",
+    getDemoReport
+);
 
 router.get(
     "/:jobId",
     getJobStatus
 );
 
-
-/*
- * Get completed report
- *
- * GET /api/jobs/:jobId/report
- */
-
 router.get(
     "/:jobId/report",
     getJobReport
 );
-
 
 module.exports = router;

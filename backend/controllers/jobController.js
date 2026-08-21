@@ -514,13 +514,32 @@ function getJobReport(req, res) {
 
 }
 
+async function getDemoReport(req, res) {
+    try {
+        const filePath = path.join(
+            __dirname,
+            "../../sample-logs/demo.log"
+        );
+
+        const report = await processLogFile(filePath);
+
+        res.json({
+            success: true,
+            report
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+}
+
 
 module.exports = {
-
     createAnalysisJob,
-
     getJobStatus,
-
-    getJobReport
-
+    getJobReport,
+    getDemoReport
 };
