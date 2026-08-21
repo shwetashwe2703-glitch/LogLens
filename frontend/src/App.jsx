@@ -86,7 +86,7 @@ function App() {
        */
 
       const response = await fetch(
-        "http://localhost:5000/api/jobs/upload",
+        `${API_URL}/api/jobs/upload`,
         {
           method: "POST",
           body: formData
