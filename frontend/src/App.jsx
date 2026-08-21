@@ -25,7 +25,9 @@ import "leaflet/dist/leaflet.css";
 
 const API_URL =
   import.meta.env.VITE_API_URL ||
-  "http://localhost:5000";
+  (window.location.hostname === "localhost"
+    ? "http://localhost:5000"
+    : "https://loglens-api-shweta-2026.onrender.com");
 
 
 function App() {
